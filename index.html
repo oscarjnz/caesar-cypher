@@ -1,0 +1,379 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --bg:#0e0e10;--surface:#17171a;--surface2:#1e1e22;--border:#2a2a30;
+    --accent:#4ade80;--accent2:#22d3ee;--accent3:#f59e0b;--text:#e8e8ec;--muted:#8888a0;
+  }
+  body{background:var(--bg);color:var(--text);font-family:'Crimson Pro',Georgia,serif;min-height:100vh;}
+  .wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem 4rem;}
+  .header{border-bottom:1px solid var(--border);padding-bottom:1.5rem;margin-bottom:2.5rem;}
+  .univ{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem;}
+  .curso{font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+  h1{font-size:2rem;font-weight:600;line-height:1.2;margin:.75rem 0 .5rem;}
+  .subtitle{color:var(--muted);font-size:1.05rem;font-style:italic;}
+  .meta-row{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:1.25rem;}
+  .meta-item{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);}
+  .meta-item strong{color:var(--text);display:block;font-size:12px;}
+  .section{margin-bottom:2.5rem;}
+  h2{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.25rem;display:flex;align-items:center;gap:.6rem;}
+  h2::before{content:'';display:block;width:18px;height:1px;background:var(--accent2);}
+  .theory-box{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem 1.5rem;font-size:1rem;line-height:1.75;color:var(--text);}
+  .theory-box p+p{margin-top:.75rem;}
+  .highlight{color:var(--accent3);font-weight:600;}
+  .code-block{background:#0a0a0c;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:.75rem 0;}
+  .code-header{background:var(--surface2);padding:.5rem 1rem;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);}
+  .code-header span{color:var(--accent);}
+  pre{padding:1.25rem 1.5rem;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.7;color:#c9d1d9;}
+  .kw{color:#ff7b72;}.fn{color:#d2a8ff;}.st{color:#a5d6ff;}.cm{color:#8b949e;font-style:italic;}.nm{color:#79c0ff;}
+  .interactive-panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+  .panel-header{background:var(--surface2);padding:1rem 1.5rem;border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);}
+  .panel-body{padding:1.5rem;}
+  textarea,input[type=text]{width:100%;background:#0a0a0c;border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:13px;padding:.75rem 1rem;resize:vertical;outline:none;transition:border-color .2s;}
+  textarea:focus,input[type=text]:focus{border-color:var(--accent2);}
+  textarea{min-height:90px;}
+  .controls-row{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0;}
+  .ctrl-group{display:flex;flex-direction:column;gap:.35rem;flex:1;min-width:140px;}
+  label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);}
+  input[type=range]{width:100%;accent-color:var(--accent);}
+  .shift-val{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);font-weight:600;}
+  .btn-row{display:flex;gap:.75rem;flex-wrap:wrap;margin:.75rem 0;}
+  button{background:transparent;border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;padding:.5rem 1.1rem;border-radius:6px;cursor:pointer;transition:all .15s;}
+  button:hover{border-color:var(--accent2);color:var(--accent2);}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#000;font-weight:600;}
+  button.primary:hover{background:#22c55e;}
+  button.danger{border-color:#ef4444;color:#ef4444;}
+  button.danger:hover{background:#ef4444;color:#fff;}
+  .output-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem;}
+  @media(max-width:600px){.output-grid{grid-template-columns:1fr;}}
+  .out-card{background:#0a0a0c;border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+  .out-label{padding:.5rem 1rem;font-family:'JetBrains Mono',monospace;font-size:11px;border-bottom:1px solid var(--border);}
+  .out-label.enc{color:var(--accent);}
+  .out-label.dec{color:var(--accent3);}
+  .out-text{padding:1rem;font-family:'JetBrains Mono',monospace;font-size:13px;word-break:break-all;line-height:1.6;min-height:70px;color:var(--text);}
+  .table-wrap{overflow-x:auto;margin-top:.75rem;}
+  table{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:12px;}
+  th{background:var(--surface2);padding:.6rem .9rem;text-align:left;color:var(--muted);border-bottom:1px solid var(--border);font-weight:400;}
+  td{padding:.6rem .9rem;border-bottom:1px solid var(--border);color:var(--text);}
+  tr:last-child td{border-bottom:none;}
+  td.enc-cell{color:var(--accent);}
+  td.dec-cell{color:var(--accent3);}
+  .process-steps{counter-reset:step;display:flex;flex-direction:column;gap:1rem;}
+  .step{display:flex;gap:1rem;align-items:flex-start;}
+  .step-num{counter-increment:step;min-width:28px;height:28px;background:var(--surface2);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent2);flex-shrink:0;margin-top:.15rem;}
+  .step-content{font-size:1rem;line-height:1.65;}
+  .step-content strong{color:var(--accent3);}
+  .alphabet-viz{display:flex;flex-wrap:wrap;gap:4px;margin:1rem 0;}
+  .letter-box{width:34px;height:34px;background:var(--surface2);border:1px solid var(--border);border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:11px;transition:all .3s;}
+  .letter-box.active{background:var(--accent);border-color:var(--accent);color:#000;font-weight:600;}
+  .letter-box.target{background:var(--accent3);border-color:var(--accent3);color:#000;font-weight:600;}
+  .footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-align:center;}
+</style>
+
+<div class="wrap">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Actividad 1 — Cifrado César interactivo, TI3712 Criptografía</h2>
+
+  <div class="header">
+    <div class="univ">Universidad Iberoamericana (UNIBE)</div>
+    <div class="curso">TI3712-02-2026-3 &nbsp;·&nbsp; Criptografía (Electiva) &nbsp;·&nbsp; Actividad 1</div>
+    <h1>Cifrado César — Generalidades y Práctica</h1>
+    <div class="subtitle">Explorando la seguridad y la criptografía: conceptos, evolución y aplicación práctica</div>
+    <div class="meta-row">
+      <div class="meta-item"><strong>Grupo</strong>Samuel &nbsp;·&nbsp; Pedribel &nbsp;·&nbsp; Oscar</div>
+      <div class="meta-item"><strong>Docente</strong>Niurka del Carmen Hernández González</div>
+      <div class="meta-item"><strong>Periodo</strong>2026 — Trimestre 3</div>
+    </div>
+  </div>
+
+  <!-- Sección 1: Marco teórico -->
+  <div class="section">
+    <h2>Fundamentos teóricos</h2>
+    <div class="theory-box">
+      <p>La <span class="highlight">criptografía</span> es la ciencia de transformar información legible en un formato ilegible para terceros no autorizados, preservando la confidencialidad. Su origen se remonta a más de 3 000 años, con usos documentados en el Antiguo Egipto y Esparta.</p>
+      <p>El <span class="highlight">Cifrado César</span> es uno de los métodos de sustitución más antiguos conocidos. Empleado por Julio César (~58 a.C.) para comunicaciones militares, desplaza cada letra del alfabeto un número fijo de posiciones. Si el desplazamiento es <em>k</em> y la letra tiene posición <em>i</em> (base 0), la letra cifrada ocupa la posición <em>(i + k) mod 26</em>.</p>
+      <p>Aunque hoy es trivialmente vulnerable a análisis de frecuencia, el Cifrado César ilustra tres conceptos centrales de la criptografía simétrica: <span class="highlight">clave única compartida</span>, <span class="highlight">transformación determinista</span>, e <span class="highlight">invertibilidad mediante descifrado</span>.</p>
+    </div>
+  </div>
+
+  <!-- Sección 2: Código Python -->
+  <div class="section">
+    <h2>Implementación en Python</h2>
+    <div class="code-block">
+      <div class="code-header">
+        <span>cifrado_cesar.py</span>
+        <span style="color:var(--muted);">Python 3.x</span>
+      </div>
+      <pre><span class="cm"># ─────────────────────────────────────────────────────────────────
+# Cifrado César — TI3712 Criptografía
+# Grupo: Samuel, Pedribel, Oscar
+# Docente: Niurka del Carmen Hernández González
+# ─────────────────────────────────────────────────────────────────</span>
+
+<span class="kw">def</span> <span class="fn">cifrar_cesar</span>(texto, desplazamiento):
+    <span class="st">"""Cifra texto usando el algoritmo de sustitución César.
+    
+    Args:
+        texto (str): Mensaje en texto plano.
+        desplazamiento (int): Número de posiciones a desplazar (+/-).
+    Returns:
+        str: Mensaje cifrado.
+    """</span>
+    resultado = []
+    <span class="kw">for</span> caracter <span class="kw">in</span> texto:
+        <span class="kw">if</span> caracter.isalpha():
+            base = <span class="nm">ord</span>(<span class="st">'A'</span>) <span class="kw">if</span> caracter.isupper() <span class="kw">else</span> <span class="nm">ord</span>(<span class="st">'a'</span>)
+            <span class="cm"># Fórmula central: (posición + desplazamiento) mod 26</span>
+            nueva_pos = (<span class="nm">ord</span>(caracter) - base + desplazamiento) % <span class="nm">26</span>
+            resultado.append(<span class="nm">chr</span>(base + nueva_pos))
+        <span class="kw">else</span>:
+            resultado.append(caracter)  <span class="cm"># espacios y símbolos sin cambio</span>
+    <span class="kw">return</span> <span class="st">''</span>.join(resultado)
+
+
+<span class="kw">def</span> <span class="fn">descifrar_cesar</span>(texto_cifrado, desplazamiento):
+    <span class="st">"""Descifra aplicando el desplazamiento inverso."""</span>
+    <span class="kw">return</span> <span class="fn">cifrar_cesar</span>(texto_cifrado, -desplazamiento)
+
+
+<span class="kw">def</span> <span class="fn">demostrar</span>():
+    <span class="cm"># ── Mensaje original del grupo ─────────────────────────────────</span>
+    mensaje = (
+        <span class="st">"La informacion protegida es la base de la seguridad digital. "</span>
+        <span class="st">"Sin criptografia, los datos viajan expuestos al mundo."</span>
+    )
+
+    desplazamientos = [<span class="nm">3</span>, <span class="nm">7</span>]  <span class="cm"># requerimiento: mínimo dos desplazamientos</span>
+
+    <span class="nm">print</span>(<span class="st">f"Mensaje original:\n  {mensaje}\n"</span>)
+
+    <span class="kw">for</span> k <span class="kw">in</span> desplazamientos:
+        cifrado   = <span class="fn">cifrar_cesar</span>(mensaje, k)
+        descifrado = <span class="fn">descifrar_cesar</span>(cifrado, k)
+
+        <span class="nm">print</span>(<span class="st">f"── Desplazamiento +{k} ──────────────────────"</span>)
+        <span class="nm">print</span>(<span class="st">f"Cifrado:    {cifrado}"</span>)
+        <span class="nm">print</span>(<span class="st">f"Descifrado: {descifrado}"</span>)
+        <span class="nm">print</span>(<span class="st">f"¿Recuperado? {descifrado.lower() == mensaje.lower()}\n"</span>)
+
+
+<span class="kw">if</span> __name__ == <span class="st">"__main__"</span>:
+    <span class="fn">demostrar</span>()</pre>
+    </div>
+  </div>
+
+  <!-- Sección 3: Mensaje del grupo -->
+  <div class="section">
+    <h2>Mensaje del grupo y resultados</h2>
+    <div class="theory-box" style="margin-bottom:1rem;">
+      <p><strong style="color:var(--accent3);">Texto plano:</strong></p>
+      <p id="grupo-msg" style="font-family:'JetBrains Mono',monospace;font-size:13px;margin-top:.5rem;line-height:1.7;color:var(--accent2);">"La informacion protegida es la base de la seguridad digital. Sin criptografia, los datos viajan expuestos al mundo."</p>
+    </div>
+    <div class="table-wrap">
+      <table id="results-table">
+        <thead>
+          <tr>
+            <th>Desplazamiento</th>
+            <th>Mensaje Cifrado</th>
+            <th>Verificación Descifrado</th>
+          </tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Sección 4: Proceso de cifrado y descifrado -->
+  <div class="section">
+    <h2>Lógica del cifrado — paso a paso</h2>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-content"><strong>Identificar cada carácter:</strong> Se recorre el texto plano. Si el carácter es una letra (A–Z o a–z), se procesa; de lo contrario (espacios, comas, puntos) se conserva sin cambio.</div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-content"><strong>Calcular posición base:</strong> Se convierte la letra a su índice numérico restando el valor ASCII de 'A' (65) o 'a' (97), obteniendo un entero de 0 a 25.</div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-content"><strong>Aplicar la fórmula:</strong> <code style="background:var(--surface2);padding:2px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:12px;">nueva_posición = (posición + k) mod 26</code>. El módulo 26 garantiza que el alfabeto sea circular: después de la 'Z' vuelve a la 'A'.</div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-content"><strong>Reconstruir la letra:</strong> Se convierte el índice resultante de vuelta a carácter ASCII sumándole la base ('A' o 'a'), preservando mayúsculas/minúsculas.</div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-content"><strong>Descifrado — operación inversa:</strong> Se aplica el mismo algoritmo con desplazamiento <strong>−k</strong> (equivalente a 26−k posiciones en dirección positiva), recuperando exactamente el texto original.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:1.5rem;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:.6rem;">Visualización del desplazamiento — ingresa una letra y un valor k:</div>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem;">
+        <input type="text" id="viz-letter" maxlength="1" placeholder="A" style="width:60px;text-align:center;font-size:1.2rem;font-family:'JetBrains Mono',monospace;">
+        <div style="display:flex;flex-direction:column;gap:.3rem;flex:1;min-width:120px;">
+          <label for="viz-shift">k = <span id="viz-shift-val" style="color:var(--accent);font-weight:600;">3</span></label>
+          <input type="range" id="viz-shift" min="1" max="25" value="3">
+        </div>
+      </div>
+      <div class="alphabet-viz" id="alphabet-viz"></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;margin-top:.5rem;">
+        <span id="viz-result" style="color:var(--muted);"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sección 5: Herramienta interactiva -->
+  <div class="section">
+    <h2>Herramienta interactiva</h2>
+    <div class="interactive-panel">
+      <div class="panel-header">Cifrado / Descifrado César en tiempo real</div>
+      <div class="panel-body">
+        <label for="input-text" style="margin-bottom:.4rem;display:block;">Texto de entrada</label>
+        <textarea id="input-text" placeholder="Escribe aquí tu mensaje...">La informacion protegida es la base de la seguridad digital. Sin criptografia, los datos viajan expuestos al mundo.</textarea>
+
+        <div class="controls-row">
+          <div class="ctrl-group">
+            <label>Desplazamiento 1 — k = <span class="shift-val" id="s1-val">3</span></label>
+            <input type="range" id="shift1" min="1" max="25" value="3">
+          </div>
+          <div class="ctrl-group">
+            <label>Desplazamiento 2 — k = <span class="shift-val" id="s2-val">7</span></label>
+            <input type="range" id="shift2" min="1" max="25" value="7">
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="primary" onclick="runCipher()">Ejecutar cifrado</button>
+          <button onclick="clearAll()" class="danger">Limpiar</button>
+        </div>
+
+        <div class="output-grid" id="output-section" style="display:none;">
+          <div class="out-card">
+            <div class="out-label enc">Cifrado k=<span id="lbl1">3</span></div>
+            <div class="out-text" id="enc1">—</div>
+          </div>
+          <div class="out-card">
+            <div class="out-label enc">Cifrado k=<span id="lbl2">7</span></div>
+            <div class="out-text" id="enc2">—</div>
+          </div>
+          <div class="out-card">
+            <div class="out-label dec">Descifrado k=<span id="lbl3">3</span></div>
+            <div class="out-text" id="dec1">—</div>
+          </div>
+          <div class="out-card">
+            <div class="out-label dec">Descifrado k=<span id="lbl4">7</span></div>
+            <div class="out-text" id="dec2">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sección 6: Reflexión crítica -->
+  <div class="section">
+    <h2>Análisis crítico y relevancia actual</h2>
+    <div class="theory-box">
+      <p>El Cifrado César tiene un espacio de claves de solo <span class="highlight">25 posibilidades</span>. Un atacante puede probar todas por fuerza bruta en microsegundos. Adicionalmente, el análisis de frecuencia de letras (en español, 'e', 'a', 'o' son las más comunes) permite romperlo sin conocer la clave.</p>
+      <p>Su valor pedagógico es alto: introduce los conceptos de <span class="highlight">texto plano, texto cifrado, clave y algoritmo simétrico</span>. Estos mismos conceptos rigen algoritmos modernos como <span class="highlight">AES-256</span>, que usa claves de 256 bits —un espacio de 2²⁵⁶ posibilidades— completamente impracticable para fuerza bruta.</p>
+      <p>La criptografía moderna protege transacciones bancarias, comunicaciones móviles, almacenamiento en nube e identidad digital. El Cifrado César es el punto de partida conceptual de toda esa cadena evolutiva.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    TI3712 Criptografía &nbsp;·&nbsp; UNIBE 2026-3 &nbsp;·&nbsp; Samuel · Pedribel · Oscar &nbsp;·&nbsp; Docente: Niurka del Carmen Hernández González
+  </div>
+</div>
+
+<script>
+function cesarCipher(text, shift) {
+  shift = ((shift % 26) + 26) % 26;
+  return text.split('').map(c => {
+    if (/[a-zA-Z]/.test(c)) {
+      var base = c >= 'a' ? 97 : 65;
+      return String.fromCharCode(((c.charCodeAt(0) - base + shift) % 26) + base);
+    }
+    return c;
+  }).join('');
+}
+
+function decesar(text, shift) { return cesarCipher(text, -shift); }
+
+var grupoMsg = "La informacion protegida es la base de la seguridad digital. Sin criptografia, los datos viajan expuestos al mundo.";
+var shifts = [3, 7];
+var tbody = document.getElementById('results-body');
+shifts.forEach(function(k) {
+  var enc = cesarCipher(grupoMsg, k);
+  var dec = decesar(enc, k);
+  var match = dec === grupoMsg;
+  var row = document.createElement('tr');
+  row.innerHTML = '<td><span style="font-family:\'JetBrains Mono\',monospace;color:var(--accent2);">+' + k + '</span></td>' +
+    '<td class="enc-cell" style="font-size:12px;word-break:break-all;">' + enc + '</td>' +
+    '<td style="font-size:12px;"><span style="color:' + (match ? 'var(--accent)' : '#ef4444') + ';">' + (match ? '✓ Recuperado correctamente' : '✗ Error') + '</span></td>';
+  tbody.appendChild(row);
+});
+
+document.getElementById('shift1').addEventListener('input', function(){ document.getElementById('s1-val').textContent = this.value; });
+document.getElementById('shift2').addEventListener('input', function(){ document.getElementById('s2-val').textContent = this.value; });
+
+function runCipher() {
+  var txt = document.getElementById('input-text').value;
+  var k1 = parseInt(document.getElementById('shift1').value);
+  var k2 = parseInt(document.getElementById('shift2').value);
+  var e1 = cesarCipher(txt, k1), e2 = cesarCipher(txt, k2);
+  document.getElementById('enc1').textContent = e1;
+  document.getElementById('enc2').textContent = e2;
+  document.getElementById('dec1').textContent = decesar(e1, k1);
+  document.getElementById('dec2').textContent = decesar(e2, k2);
+  document.getElementById('lbl1').textContent = k1;
+  document.getElementById('lbl2').textContent = k2;
+  document.getElementById('lbl3').textContent = k1;
+  document.getElementById('lbl4').textContent = k2;
+  document.getElementById('output-section').style.display = 'grid';
+}
+
+function clearAll() {
+  document.getElementById('input-text').value = '';
+  document.getElementById('output-section').style.display = 'none';
+}
+
+var alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+var vizDiv = document.getElementById('alphabet-viz');
+alphabet.forEach(function(l, i) {
+  var box = document.createElement('div');
+  box.className = 'letter-box';
+  box.id = 'lb-' + i;
+  box.textContent = l;
+  vizDiv.appendChild(box);
+});
+
+function updateViz() {
+  var letterInput = document.getElementById('viz-letter').value.toUpperCase();
+  var k = parseInt(document.getElementById('viz-shift').value);
+  document.getElementById('viz-shift-val').textContent = k;
+  alphabet.forEach(function(_, i) {
+    var box = document.getElementById('lb-' + i);
+    box.className = 'letter-box';
+  });
+  var result = document.getElementById('viz-result');
+  if (letterInput && /[A-Z]/.test(letterInput)) {
+    var srcIdx = letterInput.charCodeAt(0) - 65;
+    var tgtIdx = (srcIdx + k) % 26;
+    document.getElementById('lb-' + srcIdx).className = 'letter-box active';
+    document.getElementById('lb-' + tgtIdx).className = 'letter-box target';
+    result.innerHTML = '<span style="color:var(--accent);">' + letterInput + '</span>' +
+      '<span style="color:var(--muted);"> + ' + k + ' = </span>' +
+      '<span style="color:var(--accent3);">' + alphabet[tgtIdx] + '</span>' +
+      '<span style="color:var(--muted);">  (posición ' + srcIdx + ' → ' + tgtIdx + ')</span>';
+  } else {
+    result.textContent = 'Ingresa una letra para visualizar el desplazamiento.';
+  }
+}
+
+document.getElementById('viz-letter').addEventListener('input', updateViz);
+document.getElementById('viz-shift').addEventListener('input', updateViz);
+document.getElementById('viz-letter').value = 'A';
+updateViz();
+</script>
